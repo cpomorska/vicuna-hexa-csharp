@@ -38,8 +38,8 @@ A reference implementation of a REST service using Domain-Driven Design (DDD) an
 
 ### Installation & Setup
 
-1.  **Enable .NET Developer Certificates:**
-    Follow the instructions in the `Dockerfile` and `docker-compose.override.yml` to trust the development certificates.
+1.  **HTTPS for local development:**
+    The `https` launch profile uses the .NET developer certificate on the host. Docker Compose serves the app over HTTP and does not require a container certificate.
 
 2.  **Build the Project:**
     You can build the project using your preferred IDE (Visual Studio 2022 or JetBrains Rider) or via CLI:
@@ -55,12 +55,12 @@ A reference implementation of a REST service using Domain-Driven Design (DDD) an
 
 4.  **Keycloak Configuration:**
     - The setup uses a default sample realm provided in the `config` directory.
-    - Ensure you update the **Web Origin** and **Base URL** in the Keycloak admin console to match your local environment URL (e.g., `https://localhost:7208`).
+    - Ensure you update the **Web Origin** and **Base URL** in the Keycloak admin console to match your local environment URL (e.g., `http://localhost:7208` when using Docker Compose).
 
 ### Running the Application
 
 - Debug the project by starting the `vicuna-infra:https` profile.
-- Access the OpenAPI/Swagger UI (https://localhost:7208/swagger/index.html, when started with docker) to interact with the service.
+- Access the OpenAPI/Swagger UI (http://localhost:7208/swagger/index.html, when started with Docker Compose) to interact with the service.
 
 
 ## Kafka & Docker networking & Troubleshooting
@@ -121,5 +121,4 @@ Infrastructure tests are configured to use an In-Memory database by default.
 
 ---
 *Note: This project is a work in progress.*
-
 
